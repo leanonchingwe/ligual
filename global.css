@@ -1,0 +1,119 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css";
+
+@import "nativewind/theme";
+
+/* -------------------------------------------------------------------------- */
+/* Lingua design tokens — prompt_material/01-design-system.png                */
+/* -------------------------------------------------------------------------- */
+
+@theme {
+  /* Primary */
+  --color-lingua-purple: #6c4ef5;
+  --color-lingua-deep-purple: #5b3bf6;
+  --color-lingua-blue: #4d8bff;
+  --color-lingua-green: #21c16b;
+
+  /* Semantic */
+  --color-success: #21c16b;
+  --color-warning: #ffc800;
+  --color-streak: #ff8a00;
+  --color-error: #ff4d4f;
+  --color-info: #4d8bff;
+
+  /* Neutrals */
+  --color-text-primary: #0d132b;
+  --color-text-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-surface: #f6f7fb;
+  --color-background: #ffffff;
+
+  /* Poppins — one font file per weight (React Native) */
+  --font-sans: "Poppins_400Regular";
+  --font-poppins: "Poppins_400Regular";
+  --font-poppins-medium: "Poppins_500Medium";
+  --font-poppins-semibold: "Poppins_600SemiBold";
+  --font-poppins-bold: "Poppins_700Bold";
+}
+
+:root {
+  --color-text-primary: #0d132b;
+  --color-text-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-surface: #f6f7fb;
+  --color-background: #ffffff;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Typography utilities (BEM: block = text, element = scale step)             */
+/* -------------------------------------------------------------------------- */
+
+@utility text__h1 {
+  font-family: var(--font-poppins-bold);
+  font-size: 32px;
+  line-height: 38.4px;
+}
+
+@utility text__h2 {
+  font-family: var(--font-poppins-semibold);
+  font-size: 24px;
+  line-height: 31.2px;
+}
+
+@utility text__h3 {
+  font-family: var(--font-poppins-semibold);
+  font-size: 20px;
+  line-height: 26px;
+}
+
+@utility text__h4 {
+  font-family: var(--font-poppins-medium);
+  font-size: 16px;
+  line-height: 22.4px;
+}
+
+@utility text__body-lg {
+  font-family: var(--font-poppins);
+  font-size: 16px;
+  line-height: 25.6px;
+}
+
+@utility text__body-md {
+  font-family: var(--font-poppins);
+  font-size: 14px;
+  line-height: 22.4px;
+}
+
+@utility text__body-sm {
+  font-family: var(--font-poppins);
+  font-size: 13px;
+  line-height: 20.8px;
+}
+
+@utility text__caption {
+  font-family: var(--font-poppins);
+  font-size: 11px;
+  line-height: 15.4px;
+}
+
+/* Brand wordmark style for "lingua" logotype */
+@utility text__brand {
+  font-family: var(--font-poppins-bold);
+  font-size: 28px;
+  line-height: 33.6px;
+  color: var(--color-text-primary);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Layout & surface helpers                                                     */
+/* -------------------------------------------------------------------------- */
+
+@utility surface {
+  background-color: var(--color-surface);
+}
+
+@utility screen {
+  flex: 1;
+  background-color: var(--color-background);
+}

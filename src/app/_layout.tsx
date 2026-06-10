@@ -1,38 +1,31 @@
+import { Stack, DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
+import { useColorScheme, View } from 'react-native';
 import { colors } from '@/constants/theme';
+import { ClerkProvider } from '@clerk/expo';
+import { tokenCache } from '@clerk/expo/token-cache';
 import '../../global.css';
 
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import { useColorScheme, Text, View } from 'react-native';
+const publishableKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY!;
 
+if (!publishableKey) {
+  throw new Error('Add your Clerk Publishable Key to the .env file');
+}
 
-
-
-export default function TabLayout() {
+export default function RootLayout() {
   const colorScheme = useColorScheme();
 
-
-
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <View className="screen font-sans">
-        <View className="screen flex-1 items-center justify-center px-6">
-          <Text className="text__brand mb-2">lingua</Text>
-          <Text className="text__h1 text-text-primary mb-1">Design System</Text>
-          <Text className="text__body-md text-text-secondary text-center mb-6">
-            Poppins typography, Lingua colors, and NativeWind utilities are ready.
-          </Text>
-          <View className="flex-row gap-2">
-            <View className="size-10 rounded-full bg-lingua-purple" />
-            <View className="size-10 rounded-full bg-lingua-blue" />
-            <View className="size-10 rounded-full bg-lingua-green" />
-            <View className="size-10 rounded-full bg-streak" />
-          </View>
-          <Text className="text__caption text-text-secondary mt-4">
-            Primary palette · {colors.primary.purple}
-          </Text>
+    <ClerkProvider publishableKey={publishableKey} tokenCache={tokenCache}>
+      <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+        <View className="screen font-sans">
+          <Stack
+            screenOptions={{
+              headerShown: false,
+              contentStyle: { backgroundColor: colors.neutral.background },
+            }}
+          />
         </View>
-      </View>
-    </ThemeProvider>
+      </ThemeProvider>
+    </ClerkProvider>
   );
 }

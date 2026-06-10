@@ -2,7 +2,7 @@ import { Text, View, TextInput, TouchableOpacity, StyleSheet, SafeAreaView, Stat
 import { Link, router } from 'expo-router';
 import { useState, useEffect } from 'react';
 import { images } from '../../constants/images';
-import { useSignIn, useAuth } from '@clerk/expo';
+import { useSignIn, useAuth, useOAuth } from '@clerk/expo';
 
 const PURPLE = '#5B4FE8';
 const GRAY_LABEL = '#999';
@@ -10,12 +10,15 @@ const GRAY_BORDER = '#E8E8F0';
 const TEXT_DARK = '#1a1a2e';
 
 export default function SignInScreen() {
-  const { signIn, setActive, isLoaded: signInLoaded } = useSignIn();
+  const { signIn } = useSignIn();
   const { isSignedIn } = useAuth();
   const [email, setEmail] = useState('');
   const [showVerification, setShowVerification] = useState(false);
   const [code, setCode] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+
+  const { startOAuthFlow: startGoogleOAuth } = useOAuth({ strategy: 'oauth_google' });
+  const { startOAuthFlow: startAppleOAuth } = useOAuth({ strategy: 'oauth_apple' });
 
   useEffect(() => {
     if (isSignedIn) {
@@ -23,17 +26,39 @@ export default function SignInScreen() {
     }
   }, [isSignedIn]);
 
+  const handleSocialSignIn = async (provider: 'google' | 'apple') => {
+    try {
+      setIsLoading(true);
+      const oauthFlow = provider === 'google' ? startGoogleOAuth : startAppleOAuth;
+      const result = await oauthFlow({
+        redirectUrl: 'duolingo://clerk-callback',
+      });
+      
+      if (result.createdSessionId) {
+        router.replace('/');
+      }
+    } catch (err) {
+      console.error('Social sign in error:', err);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   const handleSignIn = async () => {
-    if (!signInLoaded || !email) return;
+    if (!email || !signIn) return;
 
     try {
       setIsLoading(true);
-      const signInAttempt = await signIn.create({
+      const result = await signIn.create({
         identifier: email,
-        strategy: 'email_code',
       });
 
-      if (signInAttempt.status === 'needs_first_factor') {
+      if (result.error) {
+        console.error('Sign in error:', result.error);
+        return;
+      }
+
+      if (signIn.status === 'needs_first_factor') {
         setShowVerification(true);
       }
     } catch (err) {
@@ -44,17 +69,22 @@ export default function SignInScreen() {
   };
 
   const handleVerifyCode = async () => {
-    if (!signInLoaded || code.length !== 6) return;
+    if (code.length !== 6 || !signIn) return;
 
     try {
       setIsLoading(true);
-      const signInAttempt = await signIn.attemptFirstFactor({
-        strategy: 'email_code',
+      const result = await signIn.emailCode.verifyCode({
         code,
       });
 
-      if (signInAttempt.status === 'complete') {
-        await setActive({ session: signInAttempt.createdSessionId });
+      if (result.error) {
+        console.error('Verification error:', result.error);
+        return;
+      }
+
+      const finalizeResult = await signIn.finalize();
+
+      if (!finalizeResult.error) {
         setShowVerification(false);
         router.replace('/');
       }
@@ -130,7 +160,7 @@ export default function SignInScreen() {
 
       {/* Social buttons */}
       <View style={styles.socialContainer}>
-        <TouchableOpacity style={styles.socialBtn} activeOpacity={0.8}>
+        <TouchableOpacity style={styles.socialBtn} activeOpacity={0.8} onPress={() => handleSocialSignIn('google')} disabled={isLoading}>
           <View style={styles.socialIconArea}>
             <Text style={styles.googleG}>G</Text>
           </View>
@@ -144,7 +174,7 @@ export default function SignInScreen() {
           <Text style={styles.socialBtnText}>Continue with Facebook</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.socialBtn} activeOpacity={0.8}>
+        <TouchableOpacity style={styles.socialBtn} activeOpacity={0.8} onPress={() => handleSocialSignIn('apple')} disabled={isLoading}>
           <View style={styles.socialIconArea}>
             <Text style={styles.appleA}></Text>
           </View>
@@ -178,6 +208,13 @@ export default function SignInScreen() {
               maxLength={6}
               autoFocus
             />
+            <TouchableOpacity style={styles.verifyBtn} activeOpacity={0.85} onPress={handleVerifyCode} disabled={code.length !== 6 || isLoading}>
+              {isLoading ? (
+                <ActivityIndicator color="#fff" />
+              ) : (
+                <Text style={styles.verifyBtnText}>Verify</Text>
+              )}
+            </TouchableOpacity>
           </View>
         </Pressable>
       </Modal>
@@ -385,5 +422,18 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     minWidth: 200,
     textAlign: 'center',
+    marginBottom: 16,
+  },
+  verifyBtn: {
+    backgroundColor: PURPLE,
+    borderRadius: 12,
+    paddingVertical: 12,
+    paddingHorizontal: 32,
+    alignItems: 'center',
+  },
+  verifyBtnText: {
+    color: '#fff',
+    fontSize: 15,
+    fontWeight: '600',
   },
 });

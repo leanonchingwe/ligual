@@ -2,7 +2,7 @@ import { Text, View, TextInput, TouchableOpacity, StyleSheet, SafeAreaView, Stat
 import { Link, router } from 'expo-router';
 import { useState, useEffect } from 'react';
 import { images } from '../../constants/images';
-import { useSignUp, useAuth } from '@clerk/expo';
+import { useSignUp, useAuth, useOAuth } from '@clerk/expo';
 
 const PURPLE = '#5B4FE8';
 const GRAY_LABEL = '#999';
@@ -10,12 +10,15 @@ const GRAY_BORDER = '#E8E8F0';
 const TEXT_DARK = '#1a1a2e';
 
 export default function SignUpScreen() {
-  const { signUp, setActive, isLoaded: signUpLoaded } = useSignUp();
+  const { signUp } = useSignUp();
   const { isSignedIn } = useAuth();
   const [email, setEmail] = useState('');
   const [showVerification, setShowVerification] = useState(false);
   const [code, setCode] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+
+  const { startOAuthFlow: startGoogleOAuth } = useOAuth({ strategy: 'oauth_google' });
+  const { startOAuthFlow: startAppleOAuth } = useOAuth({ strategy: 'oauth_apple' });
 
   useEffect(() => {
     if (isSignedIn) {
@@ -23,19 +26,40 @@ export default function SignUpScreen() {
     }
   }, [isSignedIn]);
 
+  const handleSocialSignUp = async (provider: 'google' | 'apple') => {
+    try {
+      setIsLoading(true);
+      const oauthFlow = provider === 'google' ? startGoogleOAuth : startAppleOAuth;
+      const result = await oauthFlow({
+        redirectUrl: 'duolingo://clerk-callback',
+      });
+      
+      if (result.createdSessionId) {
+        router.replace('/');
+      }
+    } catch (err) {
+      console.error('Social sign up error:', err);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   const handleSignUp = async () => {
-    if (!signUpLoaded || !email) return;
+    if (!email || !signUp) return;
 
     try {
       setIsLoading(true);
-      await signUp.create({
+      const result = await signUp.create({
         emailAddress: email,
       });
 
-      await signUp.prepareEmailAddressVerification({
-        strategy: 'email_code',
-      });
+      if (result.error) {
+        console.error('Sign up error:', result.error);
+        return;
+      }
 
+      // Send verification code
+      await signUp.verifications.sendEmailCode();
       setShowVerification(true);
     } catch (err) {
       console.error('Sign up error:', err);
@@ -45,19 +69,25 @@ export default function SignUpScreen() {
   };
 
   const handleVerifyCode = async () => {
-    if (!signUpLoaded || code.length !== 6) return;
+    if (code.length !== 6 || !signUp) return;
 
     try {
       setIsLoading(true);
-      const signUpAttempt = await signUp.attemptEmailAddressVerification({
-        strategy: 'email_code',
+      const result = await signUp.verifications.verifyEmailCode({
         code,
       });
 
-      if (signUpAttempt.status === 'complete') {
-        await setActive({ session: signUpAttempt.createdSessionId });
-        setShowVerification(false);
+      if (result.error) {
+        console.error('Verification error:', result.error);
+        return;
+      }
+
+      // Finalize the sign-up to complete the session
+      const finalizeResult = await signUp.finalize();
+
+      if (!finalizeResult.error) {
         router.replace('/');
+        setShowVerification(false);
       }
     } catch (err) {
       console.error('Verification error:', err);
@@ -131,7 +161,7 @@ export default function SignUpScreen() {
 
       {/* Social buttons */}
       <View style={styles.socialContainer}>
-        <TouchableOpacity style={styles.socialBtn} activeOpacity={0.8}>
+        <TouchableOpacity style={styles.socialBtn} activeOpacity={0.8} onPress={() => handleSocialSignUp('google')} disabled={isLoading}>
           <View style={styles.socialIconArea}>
             <Text style={styles.googleG}>G</Text>
           </View>
@@ -145,7 +175,7 @@ export default function SignUpScreen() {
           <Text style={styles.socialBtnText}>Continue with Facebook</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.socialBtn} activeOpacity={0.8}>
+        <TouchableOpacity style={styles.socialBtn} activeOpacity={0.8} onPress={() => handleSocialSignUp('apple')} disabled={isLoading}>
           <View style={styles.socialIconArea}>
             <Text style={styles.appleA}></Text>
           </View>
@@ -179,6 +209,13 @@ export default function SignUpScreen() {
               maxLength={6}
               autoFocus
             />
+            <TouchableOpacity style={styles.verifyBtn} activeOpacity={0.85} onPress={handleVerifyCode} disabled={code.length !== 6 || isLoading}>
+              {isLoading ? (
+                <ActivityIndicator color="#fff" />
+              ) : (
+                <Text style={styles.verifyBtnText}>Verify</Text>
+              )}
+            </TouchableOpacity>
           </View>
         </Pressable>
       </Modal>
@@ -386,5 +423,18 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     minWidth: 200,
     textAlign: 'center',
+    marginBottom: 16,
+  },
+  verifyBtn: {
+    backgroundColor: PURPLE,
+    borderRadius: 12,
+    paddingVertical: 12,
+    paddingHorizontal: 32,
+    alignItems: 'center',
+  },
+  verifyBtnText: {
+    color: '#fff',
+    fontSize: 15,
+    fontWeight: '600',
   },
 });

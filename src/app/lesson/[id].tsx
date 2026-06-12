@@ -26,11 +26,14 @@ const CARD_BORDER = "#EBEBEB";
 const { width: SCREEN_W } = Dimensions.get("window");
 const HERO_HEIGHT = 180;
 
+type LessonMode = "video" | "audio";
+
 export default function LessonDetailScreen() {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { completedLessons } = useProgressStore();
   const [activeTab, setActiveTab] = useState<"lessons" | "practice">("lessons");
+  const [selectedMode, setSelectedMode] = useState<LessonMode>("video");
 
   const lesson = LESSONS.find((l) => l.id === id);
   if (!lesson) {
@@ -45,7 +48,7 @@ export default function LessonDetailScreen() {
   const heroSource = lesson.heroImage ? { uri: lesson.heroImage } : null;
 
   const handleStart = () => {
-    router.push(`/ai-teacher-call/${lesson.id}`);
+    router.push(`/ai-teacher-call/${lesson.id}?mode=${selectedMode}`);
   };
 
   return (
@@ -106,7 +109,13 @@ export default function LessonDetailScreen() {
         </View>
 
         {activeTab === "lessons" ? (
-          <LessonsDetailContent lesson={lesson} isCompleted={isCompleted} onStart={handleStart} />
+          <LessonsDetailContent
+            lesson={lesson}
+            isCompleted={isCompleted}
+            selectedMode={selectedMode}
+            onModeChange={setSelectedMode}
+            onStart={handleStart}
+          />
         ) : (
           <PracticeContent lesson={lesson} isCompleted={isCompleted} />
         )}
@@ -118,10 +127,14 @@ export default function LessonDetailScreen() {
 function LessonsDetailContent({
   lesson,
   isCompleted,
+  selectedMode,
+  onModeChange,
   onStart,
 }: {
   lesson: (typeof LESSONS)[number];
   isCompleted: boolean;
+  selectedMode: LessonMode;
+  onModeChange: (mode: LessonMode) => void;
   onStart: () => void;
 }) {
   return (
@@ -135,6 +148,55 @@ function LessonsDetailContent({
             <Text style={styles.goalXP}>+{goal.xpReward} XP</Text>
           </View>
         ))}
+      </View>
+
+      {/* Mode selector */}
+      <View style={styles.modeSelector}>
+        <TouchableOpacity
+          style={[
+            styles.modeBtn,
+            selectedMode === "video" && styles.modeBtnActive,
+          ]}
+          activeOpacity={0.75}
+          onPress={() => onModeChange("video")}
+        >
+          <Ionicons
+            name="videocam"
+            size={20}
+            color={selectedMode === "video" ? PURPLE : INK}
+          />
+          <Text
+            style={[
+              styles.modeBtnText,
+              selectedMode === "video" && styles.modeBtnTextActive,
+            ]}
+          >
+            Video
+          </Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={[
+            styles.modeBtn,
+            selectedMode === "audio" && styles.modeBtnActive,
+          ]}
+          activeOpacity={0.75}
+          onPress={() => onModeChange("audio")}
+        >
+          <Ionicons
+            name="mic"
+            size={20}
+            color={selectedMode === "audio" ? PURPLE : INK}
+          />
+          <Text
+            style={[
+              styles.modeBtnText,
+              selectedMode === "audio" && styles.modeBtnTextActive,
+            ]}
+          >
+            Audio
+          </Text>
+        </TouchableOpacity>
       </View>
 
       <Text style={styles.sectionTitle}>Vocabulary</Text>
@@ -157,9 +219,23 @@ function LessonsDetailContent({
         </View>
       ))}
 
-      <TouchableOpacity style={[styles.startBtn, isCompleted && styles.startBtnDone]} activeOpacity={0.85} onPress={onStart}>
-        <Ionicons name={isCompleted ? "checkmark-circle" : "play"} size={20} color={WHITE} />
-        <Text style={styles.startBtnText}>{isCompleted ? "Completed" : "Start Lesson"}</Text>
+      <TouchableOpacity
+        style={[styles.startBtn, isCompleted && styles.startBtnDone]}
+        activeOpacity={0.85}
+        onPress={onStart}
+      >
+        <Ionicons
+          name={isCompleted ? "checkmark-circle" : "play"}
+          size={20}
+          color={WHITE}
+        />
+        <Text style={styles.startBtnText}>
+          {isCompleted
+            ? "Completed"
+            : selectedMode === "video"
+            ? "Start Video Lesson"
+            : "Start Audio Lesson"}
+        </Text>
       </TouchableOpacity>
     </View>
   );
@@ -210,6 +286,36 @@ const styles = StyleSheet.create({
   tabIndicator: { position: "absolute", bottom: 6, left: "25%", right: "25%", height: 2.5, backgroundColor: PURPLE, borderRadius: 2 },
 
   detailContent: { paddingHorizontal: 16, paddingTop: 20, gap: 20 },
+
+  modeSelector: {
+    flexDirection: "row",
+    gap: 12,
+    marginTop: 8,
+  },
+  modeBtn: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 8,
+    paddingVertical: 12,
+    borderRadius: 12,
+    borderWidth: 1.5,
+    borderColor: "#E5E7EB",
+    backgroundColor: WHITE,
+  },
+  modeBtnActive: {
+    backgroundColor: PURPLE_BG,
+    borderColor: PURPLE,
+  },
+  modeBtnText: {
+    fontSize: 14,
+    fontWeight: "600",
+    color: INK,
+  },
+  modeBtnTextActive: {
+    color: PURPLE,
+  },
 
   goalCard: { backgroundColor: PURPLE_BG, borderRadius: 16, padding: 16, gap: 10 },
   goalCardTitle: { fontSize: 15, fontWeight: "700", color: PURPLE, marginBottom: 2 },

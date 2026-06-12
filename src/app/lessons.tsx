@@ -86,13 +86,7 @@ export default function LessonsScreen() {
   return (
     <SafeAreaView style={styles.safe}>
       <StatusBar barStyle="dark-content" backgroundColor={WHITE} />
-
-      <ScrollView
-        style={styles.scroll}
-        contentContainerStyle={styles.scrollContent}
-        showsVerticalScrollIndicator={false}
-      >
-        {/* ── Header ────────────────────────────────────────────────────── */}
+      <ScrollView>
         <View style={styles.header}>
           <TouchableOpacity
             onPress={() => router.back()}

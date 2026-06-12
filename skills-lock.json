@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "stream": {
+      "source": "GetStream/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/stream/SKILL.md",
+      "computedHash": "6535ab91cacc2ed95d82f52b2873c023fa98921dd0ec3af2ef630d171591a3b6"
+    }
+  }
+}

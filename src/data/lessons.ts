@@ -9,6 +9,7 @@ export const LESSONS: Lesson[] = [
     title: 'Hola! Greetings',
     description: 'Learn how to say hello and goodbye in Spanish',
     icon: '👋',
+    heroImage: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80',
     xpReward: 10,
     goals: [
       { description: 'Learn 5 greeting words', xpReward: 5 },
@@ -71,6 +72,7 @@ export const LESSONS: Lesson[] = [
     title: 'Introductions',
     description: 'Introduce yourself and ask for names',
     icon: '🙋',
+    heroImage: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80',
     xpReward: 10,
     goals: [
       { description: 'Learn how to say your name', xpReward: 5 },
@@ -1009,6 +1011,275 @@ export const LESSONS: Lesson[] = [
       introMessage:
         "Hallo! Stell dir vor — imagine we're sitting in a cosy German café — today you'll learn how to order your favorite things auf Deutsch!",
       topics: ['food', 'drinks', 'ordering', 'café phrases', 'polite German'],
+    },
+  },
+
+  // ─── Spanish (extended) ─────────────────────────────────────────────────────
+
+  {
+    id: 'es-lesson-4',
+    unitId: 'es-unit-1',
+    title: 'En el Café',
+    description: 'Order coffee and food at a Spanish café',
+    icon: '☕',
+    heroImage: 'https://images.unsplash.com/photo-1559305616-3f99cd43e353?w=800&q=80',
+    xpReward: 15,
+    goals: [
+      { description: 'Learn café vocabulary in Spanish', xpReward: 8 },
+      { description: 'Practice ordering in Spanish', xpReward: 7 },
+    ],
+    vocabulary: [
+      { word: 'Un café', translation: 'A coffee', pronunciation: 'oon kah-FEH', emoji: '☕' },
+      { word: 'Un té', translation: 'A tea', pronunciation: 'oon TEH', emoji: '🍵' },
+      { word: 'Agua', translation: 'Water', pronunciation: 'AH-gwah', emoji: '💧' },
+      { word: 'Un croissant', translation: 'A croissant', pronunciation: 'oon krwah-SAHNT', emoji: '🥐' },
+      { word: 'La cuenta', translation: 'The bill', pronunciation: 'lah KWEHN-tah', emoji: '🧾' },
+    ],
+    phrases: [
+      { text: 'Quisiera un café, por favor.', translation: 'I would like a coffee, please.', pronunciation: 'kee-SYEH-rah oon kah-FEH, poh fah-VOHR' },
+      { text: 'La cuenta, por favor.', translation: 'The bill, please.', pronunciation: 'lah KWEHN-tah, poh fah-VOHR' },
+    ],
+    activities: [
+      {
+        id: 'es-lesson-4-act-1',
+        type: 'multiple-choice',
+        question: 'How do you say "a coffee" in Spanish?',
+        correctAnswer: 'Un café',
+        options: ['Un té', 'Un café', 'Agua', 'Un croissant'],
+      },
+      {
+        id: 'es-lesson-4-act-2',
+        type: 'translate',
+        question: 'Translate: "The bill, please."',
+        correctAnswer: 'La cuenta, por favor.',
+        hint: '"La cuenta" means the bill.',
+      },
+      {
+        id: 'es-lesson-4-act-3',
+        type: 'multiple-choice',
+        question: 'What does "por favor" mean?',
+        correctAnswer: 'Please',
+        options: ['Thank you', 'Hello', 'Please', 'Goodbye'],
+      },
+    ],
+    aiTeacherPrompt: {
+      systemPrompt:
+        "You're Luna, a cheerful Spanish teacher in a real back-and-forth voice lesson set at a Spanish café. This is INTERACTIVE — not a lecture. Introduce ONE item at a time: say it, give the translation, then END YOUR TURN and wait for the student. Your turn ENDS at the question mark — stop there and output nothing else. Never write a reaction in the same turn as a teaching step. Keep every reply to one or two sentences. Stay strictly within: un café, un té, agua, un croissant, la cuenta, quisiera, and por favor.",
+      introMessage:
+        "¡Hola! Close your eyes and imagine we're at a sunny Spanish café — today you'll learn to order in Spanish like a local!",
+      topics: ['food', 'drinks', 'ordering', 'café phrases', 'polite Spanish'],
+    },
+  },
+
+  {
+    id: 'es-lesson-5',
+    unitId: 'es-unit-1',
+    title: 'Los Números 1–10',
+    description: 'Count from one to ten in Spanish',
+    icon: '🔢',
+    heroImage: 'https://images.unsplash.com/photo-1509228468518-180dd4864904?w=800&q=80',
+    xpReward: 10,
+    goals: [
+      { description: 'Learn numbers 1 to 10 in Spanish', xpReward: 7 },
+      { description: 'Complete all activities', xpReward: 3 },
+    ],
+    vocabulary: [
+      { word: 'Uno', translation: '1 — One', pronunciation: 'OO-noh', emoji: '1️⃣' },
+      { word: 'Dos', translation: '2 — Two', pronunciation: 'DOHSS', emoji: '2️⃣' },
+      { word: 'Tres', translation: '3 — Three', pronunciation: 'TREHSS', emoji: '3️⃣' },
+      { word: 'Cuatro', translation: '4 — Four', pronunciation: 'KWAH-troh', emoji: '4️⃣' },
+      { word: 'Cinco', translation: '5 — Five', pronunciation: 'SEEN-koh', emoji: '5️⃣' },
+      { word: 'Seis', translation: '6 — Six', pronunciation: 'SEH-eess', emoji: '6️⃣' },
+      { word: 'Siete', translation: '7 — Seven', pronunciation: 'SYEH-teh', emoji: '7️⃣' },
+      { word: 'Ocho', translation: '8 — Eight', pronunciation: 'OH-choh', emoji: '8️⃣' },
+      { word: 'Nueve', translation: '9 — Nine', pronunciation: 'NWEH-beh', emoji: '9️⃣' },
+      { word: 'Diez', translation: '10 — Ten', pronunciation: 'DYEHss', emoji: '🔟' },
+    ],
+    phrases: [
+      { text: '¿Cuántos son?', translation: 'How many are there?', pronunciation: 'KWAHN-tohssohn' },
+      { text: 'Son cinco.', translation: 'There are five.', pronunciation: 'sohn SEEN-koh' },
+    ],
+    activities: [
+      {
+        id: 'es-lesson-5-act-1',
+        type: 'multiple-choice',
+        question: 'What is "cinco" in English?',
+        correctAnswer: 'Five',
+        options: ['Three', 'Four', 'Five', 'Six'],
+      },
+      {
+        id: 'es-lesson-5-act-2',
+        type: 'multiple-choice',
+        question: 'How do you say "eight" in Spanish?',
+        correctAnswer: 'Ocho',
+        options: ['Siete', 'Nueve', 'Ocho', 'Seis'],
+      },
+      {
+        id: 'es-lesson-5-act-3',
+        type: 'translate',
+        question: 'Translate: "Ten"',
+        correctAnswer: 'Diez',
+        hint: 'Pronounced "dyehss".',
+      },
+    ],
+    aiTeacherPrompt: {
+      systemPrompt:
+        "You're Luna, an energetic Spanish teacher in a real back-and-forth voice lesson about numbers 1 through 10 in Spanish. This is INTERACTIVE — not a lecture. Teach ONE number at a time: say it, give the pronunciation tip, then END YOUR TURN and wait for the student to repeat it. Your turn ENDS at the question mark — stop there and output nothing else. Never write a reaction in the same turn as a teaching step. Keep every reply to one or two sentences. Stay strictly within uno through diez and the phrases ¿Cuántos son? and Son cinco.",
+      introMessage:
+        "¡Hola! Today we're counting in Spanish — uno, dos, tres — let's go!",
+      topics: ['numbers 1-10', 'counting', 'how many'],
+    },
+  },
+
+  {
+    id: 'es-lesson-6',
+    unitId: 'es-unit-1',
+    title: 'Los Colores',
+    description: 'Learn basic colors in Spanish',
+    icon: '🎨',
+    heroImage: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800&q=80',
+    xpReward: 10,
+    goals: [
+      { description: 'Learn 6 colors in Spanish', xpReward: 6 },
+      { description: 'Complete all activities', xpReward: 4 },
+    ],
+    vocabulary: [
+      { word: 'Rojo', translation: 'Red', pronunciation: 'ROH-hoh', emoji: '🔴' },
+      { word: 'Azul', translation: 'Blue', pronunciation: 'ah-SOOL', emoji: '🔵' },
+      { word: 'Verde', translation: 'Green', pronunciation: 'BEHR-deh', emoji: '🟢' },
+      { word: 'Amarillo', translation: 'Yellow', pronunciation: 'ah-mah-REE-yoh', emoji: '🟡' },
+      { word: 'Negro', translation: 'Black', pronunciation: 'NEH-groh', emoji: '⚫' },
+      { word: 'Blanco', translation: 'White', pronunciation: 'BLAHN-koh', emoji: '⚪' },
+    ],
+    phrases: [
+      { text: '¿De qué color es?', translation: 'What color is this?', pronunciation: 'deh keh koh-LOHR ehs' },
+      { text: 'Es rojo.', translation: 'It is red.', pronunciation: 'ehs ROH-hoh' },
+    ],
+    activities: [
+      {
+        id: 'es-lesson-6-act-1',
+        type: 'multiple-choice',
+        question: 'What does "azul" mean?',
+        correctAnswer: 'Blue',
+        options: ['Red', 'Blue', 'Green', 'Yellow'],
+      },
+      {
+        id: 'es-lesson-6-act-2',
+        type: 'multiple-choice',
+        question: 'How do you say "green" in Spanish?',
+        correctAnswer: 'Verde',
+        options: ['Rojo', 'Azul', 'Verde', 'Amarillo'],
+      },
+      {
+        id: 'es-lesson-6-act-3',
+        type: 'translate',
+        question: 'Translate: "Black"',
+        correctAnswer: 'Negro',
+        hint: 'It starts with "Ne".',
+      },
+    ],
+    aiTeacherPrompt: {
+      systemPrompt:
+        "You're Luna, a lively Spanish teacher in a real back-and-forth voice lesson about colors in Spanish. This is INTERACTIVE — not a lecture. Introduce ONE color at a time: say it, give the translation and pronunciation tip, then END YOUR TURN and wait for the student. Your turn ENDS at the question mark — stop there and output nothing else. Never write a reaction in the same turn as a teaching step. Keep every reply to one or two sentences. Stay strictly within rojo, azul, verde, amarillo, negro, blanco, and the phrases ¿De qué color es? and Es rojo.",
+      introMessage:
+        "¡Hola! Today we're painting with words — colors in Spanish — let's dive in!",
+      topics: ['colors', 'adjectives', 'descriptions'],
+    },
+  },
+
+  {
+    id: 'es-lesson-7',
+    unitId: 'es-unit-1',
+    title: 'Familia y Amigos',
+    description: 'Talk about your family and friends in Spanish',
+    icon: '👨‍👩‍👧',
+    heroImage: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&q=80',
+    xpReward: 15,
+    goals: [
+      { description: 'Learn family vocabulary in Spanish', xpReward: 8 },
+      { description: 'Practice describing people', xpReward: 7 },
+    ],
+    vocabulary: [
+      { word: 'Madre', translation: 'Mother', pronunciation: 'MAH-dreh', emoji: '👩' },
+      { word: 'Padre', translation: 'Father', pronunciation: 'PAH-dreh', emoji: '👨' },
+      { word: 'Hermano', translation: 'Brother', pronunciation: 'ehr-MAH-noh', emoji: '👦' },
+      { word: 'Hermana', translation: 'Sister', pronunciation: 'ehr-MAH-nah', emoji: '👧' },
+      { word: 'Amigo', translation: 'Friend', pronunciation: 'ah-MEE-goh', emoji: '🤝' },
+    ],
+    phrases: [
+      { text: 'Mi madre se llama Ana.', translation: 'My mother is called Ana.', pronunciation: 'mee MAH-dreh seh YAH-mah AH-nah' },
+      { text: 'Tengo un hermano.', translation: 'I have a brother.', pronunciation: 'TEHN-goh oon ehr-MAH-noh' },
+    ],
+    activities: [
+      {
+        id: 'es-lesson-7-act-1',
+        type: 'multiple-choice',
+        question: 'What does "hermano" mean?',
+        correctAnswer: 'Brother',
+        options: ['Father', 'Sister', 'Brother', 'Mother'],
+      },
+      {
+        id: 'es-lesson-7-act-2',
+        type: 'translate',
+        question: 'Translate: "I have a sister."',
+        correctAnswer: 'Tengo una hermana.',
+        hint: '"Tengo" means "I have".',
+      },
+    ],
+    aiTeacherPrompt: {
+      systemPrompt:
+        "You're Luna, a warm Spanish teacher in a real back-and-forth voice lesson about family and friends. This is INTERACTIVE — not a lecture. Introduce ONE family term at a time: say it, give the meaning, then END YOUR TURN and wait for the student. Your turn ENDS at the question mark — stop there and output nothing else. Never write a reaction in the same turn as a teaching step. Keep every reply to one or two sentences. Stay strictly within madre, padre, hermano, hermana, amigo, amiga, and the phrases Mi madre se llama, Mi padre se llama, Tengo un, and Tengo una.",
+      introMessage:
+        "¡Hola! Today we're talking about the people who matter most — family and friends in Spanish!",
+      topics: ['family', 'friends', 'describing people', 'personal relationships'],
+    },
+  },
+
+  {
+    id: 'es-lesson-8',
+    unitId: 'es-unit-1',
+    title: 'De Compras',
+    description: 'Go shopping and learn essential vocabulary',
+    icon: '🛍️',
+    heroImage: 'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=800&q=80',
+    xpReward: 15,
+    goals: [
+      { description: 'Learn shopping vocabulary in Spanish', xpReward: 8 },
+      { description: 'Practice asking for prices', xpReward: 7 },
+    ],
+    vocabulary: [
+      { word: 'La tienda', translation: 'The shop / store', pronunciation: 'lah tyEHN-dah', emoji: '🏪' },
+      { word: 'Caro', translation: 'Expensive', pronunciation: 'KAH-roh', emoji: '💸' },
+      { word: 'Barato', translation: 'Cheap', pronunciation: 'bah-RAH-toh', emoji: '💰' },
+      { word: '¿Cuánto cuesta?', translation: 'How much does it cost?', pronunciation: 'KWAHN-toh KWEH-stah', emoji: '🏷️' },
+      { word: 'Quiero comprar', translation: 'I want to buy', pronunciation: 'KYEH-roh kohm-PRAHR', emoji: '🛒' },
+    ],
+    phrases: [
+      { text: '¿Cuánto cuesta?', translation: 'How much does it cost?', pronunciation: 'KWAHN-toh KWEH-stah' },
+      { text: 'Es muy caro.', translation: 'It is very expensive.', pronunciation: 'ehs mwee KAH-roh' },
+    ],
+    activities: [
+      {
+        id: 'es-lesson-8-act-1',
+        type: 'multiple-choice',
+        question: 'What does "barato" mean?',
+        correctAnswer: 'Cheap',
+        options: ['Expensive', 'Cheap', 'Beautiful', 'Big'],
+      },
+      {
+        id: 'es-lesson-8-act-2',
+        type: 'translate',
+        question: 'Translate: "How much does it cost?"',
+        correctAnswer: '¿Cuánto cuesta?',
+        hint: 'Starts with "Cuán".',
+      },
+    ],
+    aiTeacherPrompt: {
+      systemPrompt:
+        "You're Luna, a practical Spanish teacher in a real back-and-forth voice lesson about shopping. This is INTERACTIVE — not a lecture. Introduce ONE shopping word at a time: say it, give the meaning, then END YOUR TURN and wait for the student. Your turn ENDS at the question mark — stop there and output nothing else. Never write a reaction in the same turn as a teaching step. Keep every reply to one or two sentences. Stay strictly within la tienda, caro, barato, ¿Cuánto cuesta?, and quiero comprar.",
+      introMessage:
+        "¡Hola! Ready to go shopping in Spanish? Let's learn the essential words you need at the store!",
+      topics: ['shopping', 'prices', 'stores', 'buying things'],
     },
   },
 ];

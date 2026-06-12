@@ -54,6 +54,7 @@ export interface Lesson {
   title: string;
   description: string;
   icon: string;
+  heroImage?: string;
   xpReward: number;
   goals: LessonGoal[];
   vocabulary: VocabularyItem[];
